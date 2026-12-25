@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\BLM4581DersNotlari.props" />
+</Project>

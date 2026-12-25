@@ -1,0 +1,27 @@
+@model BLM4581DersNotlari.Models.Ders
+
+@{
+    ViewData["Title"] = "Yeni Ders Ekle";
+}
+
+<h2>Yeni Ders Ekle</h2>
+<hr />
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="DersKodu" class="form-label"></label>
+                <input asp-for="DersKodu" class="form-control" placeholder="Örn: BLM4581" />
+                <span asp-validation-for="DersKodu" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DersAdi" class="form-label"></label>
+                <input asp-for="DersAdi" class="form-control" placeholder="Örn: Ağ Tabanlı Teknolojiler" />
+                <span asp-validation-for="DersAdi" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-success">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+        </form>
+    </div>
+</div>

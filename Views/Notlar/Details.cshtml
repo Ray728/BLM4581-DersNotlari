@@ -1,0 +1,44 @@
+@model BLM4581DersNotlari.Models.Not
+
+@{
+    ViewData["Title"] = Model.Baslik;
+}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <span class="badge bg-primary mb-2">@Model.Ders?.DersKodu - @Model.Ders?.DersAdi</span>
+        <h2>@Model.Baslik</h2>
+        <p class="text-muted small">Paylaşan: @(Model.Kullanici?.UserName ?? "Anonim")</p>
+        <hr />
+        <p style="white-space: pre-line;">@Model.Aciklama</p>
+        @if (!string.IsNullOrEmpty(Model.KaynakLinki))
+        {
+            <a href="@Model.KaynakLinki" target="_blank" class="btn btn-outline-primary btn-sm">Kaynak Bağlantısını Aç</a>
+        }
+    </div>
+</div>
+
+<h4>Yorumlar (@Model.Yorumlar.Count)</h4>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <form asp-action="YorumEkle" method="post" class="mb-4">
+        <input type="hidden" name="notId" value="@Model.Id" />
+        <div class="mb-2">
+            <textarea name="icerik" class="form-control" rows="2" placeholder="Yorumunuzu yazın..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Yorum Ekle</button>
+    </form>
+}
+else
+{
+    <p class="text-muted">Yorum yapmak için lütfen <a asp-area="Identity" asp-page="/Account/Login">giriş yapın</a>.</p>
+}
+
+@foreach (var yorum in Model.Yorumlar)
+{
+    <div class="card mb-2">
+        <div class="card-body py-2">
+            <strong>@(yorum.Kullanici?.UserName ?? "Öğrenci"):</strong> @yorum.Icerik
+        </div>
+    </div>
+}

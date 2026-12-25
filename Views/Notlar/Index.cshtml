@@ -1,0 +1,39 @@
+@model IEnumerable<BLM4581DersNotlari.Models.Not>
+
+@{
+    ViewData["Title"] = "Ders Notları";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Ders Notları</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Yeni Not Paylaş</a>
+</div>
+
+<form method="get" class="mb-4 row g-2">
+    <div class="col-md-4">
+        <select name="dersId" class="form-select" asp-items="ViewBag.Dersler">
+            <option value="">-- Tüm Dersler --</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-outline-primary w-100">Filtrele</button>
+    </div>
+</form>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <span class="badge bg-secondary mb-2">@item.Ders?.DersKodu - @item.Ders?.DersAdi</span>
+                    <h5 class="card-title">@item.Baslik</h5>
+                    <p class="card-text text-muted">
+                        @(item.Aciklama.Length > 120 ? item.Aciklama.Substring(0, 120) + "..." : item.Aciklama)
+                    </p>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-dark">Detayları & Yorumları Gör</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

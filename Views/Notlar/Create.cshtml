@@ -1,0 +1,37 @@
+@model BLM4581DersNotlari.Models.Not
+
+@{
+    ViewData["Title"] = "Yeni Not Paylaş";
+}
+
+<h2>Yeni Not Paylaş</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="DersId" class="form-label"></label>
+                <select asp-for="DersId" class="form-select" asp-items="ViewBag.DersId"></select>
+                <span asp-validation-for="DersId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Baslik" class="form-label"></label>
+                <input asp-for="Baslik" class="form-control" />
+                <span asp-validation-for="Baslik" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Aciklama" class="form-label"></label>
+                <textarea asp-for="Aciklama" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Aciklama" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="KaynakLinki" class="form-label"></label>
+                <input asp-for="KaynakLinki" class="form-control" placeholder="https://..." />
+                <span asp-validation-for="KaynakLinki" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-success">Paylaş</button>
+            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+        </form>
+    </div>
+</div>
